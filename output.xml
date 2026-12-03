@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on win32)" generated="2026-12-03T11:38:23.355159" rpa="false" schemaversion="5">
+<suite id="s1" name="RF-API-Gitlab" source="C:\Projecten\rf-api-gitlab\RF-API-Gitlab">
+<suite id="s1-s1" name="Tests" source="C:\Projecten\rf-api-gitlab\RF-API-Gitlab\tests">
+<suite id="s1-s1-s1" name="Api" source="C:\Projecten\rf-api-gitlab\RF-API-Gitlab\tests\api">
+<suite id="s1-s1-s1-s1" name="Users" source="C:\Projecten\rf-api-gitlab\RF-API-Gitlab\tests\api\users.robot">
+<kw name="Create API Session" owner="keywords" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-03T11:38:23.488997" level="INFO">Creating Session using : alias=jsonplaceholder, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>jsonplaceholder</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-03T11:38:23.488798" elapsed="0.000400"/>
+</kw>
+<status status="PASS" start="2026-12-03T11:38:23.488335" elapsed="0.000952"/>
+</kw>
+<test id="s1-s1-s1-s1-t1" name="Get User Successfully" line="7">
+<kw name="Get User" owner="keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-03T11:38:24.298902" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users/1 
+ path_url=/users/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-03T11:38:24.299061" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users/1 
+ status=200, reason=OK 
+ headers={'Date': 'Thu, 03 Dec 2026 10:38:24 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'max-age=43200', 'etag': 'W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"', 'expires': '-1', 'pragma': 'no-cache', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '3600000', 'x-ratelimit-remaining': '3597587', 'x-ratelimit-reset': '1793170742', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GTCR4sOCt%2B5yNXh86z0KrdvrE8X%2Bv%2F2gmV4Bl0US5xo35j1yUq6HUPc9CiuAtirLA3NY5VE03PpEoYgzOvd3eU%2FvZA1NcA9f%2BE3ZAr6pYq96OuhUIxhvFGWupvzAf%2BczD9qeJKVJaFNXxmJD%2F6epJLW6OPd0q8UQZZGW"}]}', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Age': '16388', 'cf-cache-status': 'HIT', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a641f10c2a7866c9-AMS', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+} 
+ </msg>
+<msg time="2026-12-03T11:38:24.299136" level="INFO">C:\Projecten\rf-api-gitlab\RF-API-Gitlab\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-03T11:38:24.299449" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>jsonplaceholder</arg>
+<arg>/users/${user_id}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-03T11:38:23.490135" elapsed="0.809358"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-03T11:38:24.299580" elapsed="0.000064"/>
+</return>
+<msg time="2026-12-03T11:38:24.299823" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>1</arg>
+<status status="PASS" start="2026-12-03T11:38:23.489856" elapsed="0.809989"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${response.json()}[username]</arg>
+<arg>Bret</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-03T11:38:24.300111" elapsed="0.000811"/>
+</kw>
+<status status="PASS" start="2026-12-03T11:38:23.489348" elapsed="0.811844"/>
+</test>
+<test id="s1-s1-s1-s1-t2" name="Get User Email Successfully" line="11">
+<kw name="Get User" owner="keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-03T11:38:24.339142" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users/1 
+ path_url=/users/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-03T11:38:24.339228" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users/1 
+ status=200, reason=OK 
+ headers={'Date': 'Thu, 03 Dec 2026 10:38:24 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'max-age=43200', 'etag': 'W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"', 'expires': '-1', 'pragma': 'no-cache', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '3600000', 'x-ratelimit-remaining': '3597587', 'x-ratelimit-reset': '1793170742', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=n3oOr47c%2FziSm28pnKnrplOa5MIon8uZdDdaD3FgOMv4F291SjsL15njdQnFFNlvZabtGp3RpfhpMuXdKBuK%2FabGcVtj%2FbCNHgVZaWCLmhKrSRlrRE%2FYUKpvOyFwvvhNQiPSOHf7cGvI7%2BGpR85kZa1aSVRqQjxa13sU"}]}', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Age': '16388', 'cf-cache-status': 'HIT', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a641f10c6ad366c9-AMS', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+} 
+ </msg>
+<msg time="2026-12-03T11:38:24.339283" level="INFO">C:\Projecten\rf-api-gitlab\RF-API-Gitlab\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-03T11:38:24.339501" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>jsonplaceholder</arg>
+<arg>/users/${user_id}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-03T11:38:24.302445" elapsed="0.037073"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-03T11:38:24.339576" elapsed="0.000053"/>
+</return>
+<msg time="2026-12-03T11:38:24.339730" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>1</arg>
+<status status="PASS" start="2026-12-03T11:38:24.302242" elapsed="0.037499"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${response.json()}[email]</arg>
+<arg>Sincere@april.biz</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-03T11:38:24.340046" elapsed="0.000640"/>
+</kw>
+<status status="PASS" start="2026-12-03T11:38:24.301660" elapsed="0.039254"/>
+</test>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2026-12-03T11:38:24.341581" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects </doc>
+<status status="PASS" start="2026-12-03T11:38:24.341501" elapsed="0.000154"/>
+</kw>
+<status status="PASS" start="2026-12-03T11:38:23.410697" elapsed="0.930990"/>
+</suite>
+<status status="PASS" start="2026-12-03T11:38:23.409862" elapsed="0.932787"/>
+</suite>
+<status status="PASS" start="2026-12-03T11:38:23.408930" elapsed="0.934319"/>
+</suite>
+<status status="PASS" start="2026-12-03T11:38:23.356763" elapsed="0.987007"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="RF-API-Gitlab" id="s1" pass="2" fail="0" skip="0">RF-API-Gitlab</stat>
+<stat name="Tests" id="s1-s1" pass="2" fail="0" skip="0">RF-API-Gitlab.Tests</stat>
+<stat name="Api" id="s1-s1-s1" pass="2" fail="0" skip="0">RF-API-Gitlab.Tests.Api</stat>
+<stat name="Users" id="s1-s1-s1-s1" pass="2" fail="0" skip="0">RF-API-Gitlab.Tests.Api.Users</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
