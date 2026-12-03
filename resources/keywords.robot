@@ -4,7 +4,7 @@ Variables    variables.py
 
 *** Keywords ***
 Create API Session
-    Create Session    jsonplaceholder    ${BASE_URL}
+    Create Session    jsonplaceholder    ${BASE_URL}    verify=${True}
 
 Get User
     [Arguments]    ${user_id}
